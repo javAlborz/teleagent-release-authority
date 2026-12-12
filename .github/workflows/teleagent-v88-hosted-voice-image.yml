@@ -10,8 +10,8 @@ on:
       - scripts/project-v85-body-parser.py
       - scripts/test_project_v85_body_parser.py
       - inputs/teleagent/body-parser-v85.json
-      - scripts/stage-v84-runtime-apks.py
-      - inputs/teleagent/runtime-apk-v84.json
+      - scripts/stage-v88-runtime-apks.py
+      - inputs/teleagent/runtime-apk-v88.json
       - scripts/project-v88-security-packages.py
       - scripts/test_project_v88_security_packages.py
       - inputs/teleagent/security-packages-v88.json
@@ -168,10 +168,10 @@ jobs:
           set -euo pipefail
           source="$RUNNER_TEMP/teleagent-v88-apk-inputs"
           mkdir -m 0700 "$source"
-          gh release download teleagent-pinned-apk-materials-20261023 \
+          gh release download teleagent-pinned-apk-materials-20261212 \
             --repo javAlborz/teleagent-release-authority \
             --pattern APKINDEX.tar.gz --pattern '*.apk' --dir "$source"
-          python3 -I -B authority/scripts/stage-v84-runtime-apks.py \
+          python3 -I -B authority/scripts/stage-v88-runtime-apks.py \
             --source "$source" --destination "$RUNNER_TEMP/teleagent-v88-apk-materials"
       - name: Build one unsigned network-disconnected voice image
         shell: bash

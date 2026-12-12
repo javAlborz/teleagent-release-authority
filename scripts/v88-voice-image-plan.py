@@ -17,9 +17,7 @@ FOLLOW_REDIRECTS_ARCHIVE_SHA256 = '97926c99452df68ec21aa3d518101b6d93a803652d6e1
 WS_ARCHIVE_SHA256 = '7140edf243cddb2cfa0a7754277d01cf9420c86530a5ecf427a76ef3fb50ab88'
 QS_ARCHIVE_SHA256 = 'bdb0e06e5cde7b4d7e0117faa678416bbc2c9287b0672c35c04da2b9de1d3cbf'
 BODY_PARSER_ARCHIVE_SHA256 = '63ab36ef1112d4ef489bd9a55c72b8ee2aa42eb20a184190f60cbaf287cd9957'
-APK_PACKAGES = ('ca-certificates-bundle=20261020-r0', 'libcrypto3=3.5.9-r0',
-                'libssl3=3.5.9-r0', 'musl=1.2.6-r3', 'musl-utils=1.2.6-r3',
-                'zlib=1.3.2-r1')
+APK_PACKAGES = ('busybox=1.37.0-r32', 'busybox-binsh=1.37.0-r32', 'ca-certificates-bundle=20261020-r0', 'libcrypto3=3.5.10-r0', 'libssl3=3.5.10-r0', 'musl=1.2.6-r3', 'musl-utils=1.2.6-r3', 'ssl_client=1.37.0-r32', 'zlib=1.4-r0')
 PLAN_SCHEMA = 'teleagent.offline-voice-image-plan.v88'
 
 

@@ -213,3 +213,20 @@ The corrected consumer pins V87's observed bundle; a new reviewed authority
 revision must sign and consume it again. The old run, source commit and signature
 remain preserved. Workflow-to-record contract tests now detect this mismatch
 before protected signing. No signature or hash check is removed.
+
+## V88 picker status and live enrollment, December 12
+
+The checked application revision is `44eb03346664c192b46125739291bbfd7e21f0f8`.
+The original image comparison passed, but scan 48982906340 found seven
+high-severity Alpine package findings. This record excludes those images.
+The new Alpine 3.24 main index and nine runtime archives were verified against
+the existing RSA key, including package signatures, control checksums and data
+hashes. The offline installation retains Alpine signature checking. All three
+affected Node runtime trees now use the lockfile-verified ws 8.23.2 archive.
+
+The two rebuilt images, software inventories and complete bundles matched.
+Scan 48983316422 verified all nine runtime packages and the WebSocket update
+with no findings. The protected signer and independent consumer still require
+fresh evidence and an exact attestation. The host must independently verify
+staging capacity, existing activation and operator boundaries. Handset testing
+remains separate.

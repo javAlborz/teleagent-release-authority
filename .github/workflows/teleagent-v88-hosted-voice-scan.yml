@@ -33,12 +33,12 @@ jobs:
           test "${RUNNER_ENVIRONMENT:-}" = github-hosted
           test "${GITHUB_REPOSITORY:-}" = javAlborz/teleagent-release-authority
           test "${GITHUB_REF:-}" = refs/heads/feat/teleagent-picker-r-20261212
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48982693264" \
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48983114799" \
             --jq '[.status,.conclusion,.head_sha,.head_branch,.run_attempt] | @tsv' \
             | { read -r status conclusion head_sha branch attempt
                 test "$status" = completed
                 test "$conclusion" = success
-                test "$head_sha" = 5266e5c8413405221540de5738bd593918fe3937
+                test "$head_sha" = 6329b1b9898e7a504eab9a20eb376765ece4ed9b
                 test "$branch" = feat/teleagent-picker-r-20261212
                 test "$attempt" = 1
               }
@@ -53,7 +53,7 @@ jobs:
           for attempt in 1 2 3; do
             attempt_dir="$RUNNER_TEMP/voice-image-attempt-$attempt"
             mkdir -m 0700 "$attempt_dir"
-            if timeout 180 gh run download 48982693264 --repo "$GITHUB_REPOSITORY" \
+            if timeout 180 gh run download 48983114799 --repo "$GITHUB_REPOSITORY" \
                 --name unsigned-v88-voice-image-2 --dir "$attempt_dir" \
                 2>"$RUNNER_TEMP/voice-image-attempt-$attempt.log"; then
               mv "$attempt_dir/teleagent-v88-voice-image.docker.tar" "$RUNNER_TEMP/voice-image/"
@@ -66,7 +66,7 @@ jobs:
           image="$RUNNER_TEMP/voice-image/teleagent-v88-voice-image.docker.tar"
           test -f "$image"
           printf '%s  %s\n' \
-            390b474edac8b71108fc2fd8cee0f0a0c476a94f345ad92136a12d89b22febd7 \
+            cf24f16095e508e5768a38759fdb971b1a1b99383ca2eb8752da9fbfee1d7ccc \
             "$image" | sha256sum --check --status
       - name: Verify exact Trivy archive and contained executable bytes
         shell: bash

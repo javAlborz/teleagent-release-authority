@@ -11,7 +11,7 @@ M = runpy.run_path(str(Path(__file__).with_name('verify-v88-voice-scan.py')))
 class ScanEvidence(unittest.TestCase):
     def test_security_versions_required_even_with_zero_reported_findings(self):
         good = [{'Name': n, 'Version': v} for n, v in
-                {'body-parser': '1.20.9', 'qs': '6.16.1', 'follow-redirects': '1.16.2'}.items()]
+                {'body-parser': '1.20.9', 'qs': '6.16.1', 'follow-redirects': '1.16.2', 'ws': '8.23.2'}.items()]
         M['verify_security_packages'](good)
         for row in good:
             for packages in [good + [row], [p for p in good if p != row],

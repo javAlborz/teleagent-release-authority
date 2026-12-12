@@ -12,13 +12,11 @@ from pathlib import Path
 import re
 import tarfile
 
-IMAGE_SHA256 = '390b474edac8b71108fc2fd8cee0f0a0c476a94f345ad92136a12d89b22febd7'
+IMAGE_SHA256 = 'cf24f16095e508e5768a38759fdb971b1a1b99383ca2eb8752da9fbfee1d7ccc'
 APP_REVISION = '44eb03346664c192b46125739291bbfd7e21f0f8'
 IMAGE_NAME = 'teleagent-v88-voice-image.docker.tar'
 HEX = re.compile(r'[0-9a-f]{64}\Z')
-RUNTIME_PACKAGES = {'ca-certificates-bundle': '20261020-r0', 'libcrypto3': '3.5.9-r0',
-                    'libssl3': '3.5.9-r0', 'musl': '1.2.6-r3',
-                    'musl-utils': '1.2.6-r3', 'zlib': '1.3.2-r1'}
+RUNTIME_PACKAGES = {'busybox': '1.37.0-r32', 'busybox-binsh': '1.37.0-r32', 'ca-certificates-bundle': '20261020-r0', 'libcrypto3': '3.5.10-r0', 'libssl3': '3.5.10-r0', 'musl': '1.2.6-r3', 'musl-utils': '1.2.6-r3', 'ssl_client': '1.37.0-r32', 'zlib': '1.4-r0'}
 
 
 def need(condition, message):
@@ -59,7 +57,7 @@ def verify_runtime_packages(packages):
 
 def verify_security_packages(packages):
     for name, version in {'body-parser': '1.20.9', 'qs': '6.16.1',
-                          'follow-redirects': '1.16.2'}.items():
+                          'follow-redirects': '1.16.2', 'ws': '8.23.2'}.items():
         rows = [row for row in packages if row.get('Name') == name]
         need(len(rows) == 1 and rows[0].get('Version') == version,
              'patched security package absent from scanner inventory: ' + name)

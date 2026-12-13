@@ -230,3 +230,17 @@ with no findings. The protected signer and independent consumer still require
 fresh evidence and an exact attestation. The host must independently verify
 staging capacity, existing activation and operator boundaries. Handset testing
 remains separate.
+
+## V89 voice status and enrollment, December 13
+
+The checked application revision is `feef7721fb80dd1ae6c709188c768779773986f1`.
+The application package manifests and lockfiles match the previous release.
+V89 reuses the verified Alpine archive set and Node security projections.
+Image run 49138611281 and inventory run 49138846926 each produced matching
+replicas. Scan 49138846930 reported zero findings across 142 Node packages
+and 18 Alpine packages. Bundle run 49139061795 compared two complete
+898,406,400-byte archives and their summaries.
+
+The [release record](releases/v89.json) binds these runs and the exact
+reviewed inputs. Protected signing, independent consumption, host admission
+and attended acceptance remain separate checks.

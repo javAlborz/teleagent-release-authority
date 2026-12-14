@@ -244,3 +244,17 @@ and 18 Alpine packages. Bundle run 49139061795 compared two complete
 The [release record](releases/v89.json) binds these runs and the exact
 reviewed inputs. Protected signing, independent consumption, host admission
 and attended acceptance remain separate checks.
+
+## V90 voice picker follow-ups, December 14
+
+The checked application revision is `ddb4337b46cce6856c664d9eacdfae072bfe8293`.
+The picker refreshes status on follow-up questions and clears its paging
+state after an interrupted or failed lookup. Image run 49267714665 and
+inventory run 49268158715 each produced matching replicas. Scan 49268158905
+reported zero findings across 142 Node packages and 18 Alpine packages.
+Bundle run 49268449163 compared two identical 898,406,400-byte archives
+and their summaries.
+
+The [release record](releases/v90.json) pins the inputs and bundle for
+protected signing and independent verification. Host admission still
+requires the local capacity and idle checks.

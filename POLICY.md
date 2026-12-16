@@ -258,3 +258,19 @@ and their summaries.
 The [release record](releases/v90.json) pins the inputs and bundle for
 protected signing and independent verification. Host admission still
 requires the local capacity and idle checks.
+
+## V91 call clarity and diagnostics, December 16
+
+The checked application revision is `c7f783565991ca3a1913b2c774139debd4db5d0d`.
+It adjusts turn pacing, session suggestions, spoken previews and window
+status. It adds aggregate call measurements. The twelve package and lock
+files match the V90 inputs.
+
+Image run 49804438771 and inventory run 49804805131 each produced
+identical replicas. Scan 49804805148 reported zero findings across
+142 Node packages and 18 Alpine packages. Bundle run 49805066474 matched
+both 898,437,120-byte archives and their summaries.
+
+The [release record](releases/v91.json) binds those inputs. Protected
+signing and independent verification precede host admission. A release
+decision alone does not establish call quality on a handset.

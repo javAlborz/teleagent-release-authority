@@ -32,7 +32,14 @@ docker run --rm --cpus=2 --memory=2g --pids-limit=128 \
 cp snapshot.sha256 "$out/"
 # Installations see a writable, nonpersistent package cache. Missing package
 # bytes must fail locally. No new package scripts ran in the acquisition step.
-sed -i 's|^apt-get download asterisk-modules$|cp /var/cache/apt/archives/asterisk-modules_*.deb .|' modules.sh
+echo '0a3b0fe34d946f17597988d1ed1c10e996057689033b1d86bdd1ad126100074c  inputs.sha256
+1df51e94c1fc8cfced9f4e5ef1d9381c805c315cce8a51394c944f8fed92a130  guest.sha256
+e82a2c347a4476dd508e2c5ca2a8da26f9a0bfc258c4fdb758bc418eed4d2ce2  snapshot.sha256' > "$work/known.sha256"
+(cd "$out" && grep -v guest.sha256 "$work/known.sha256" |sha256sum --check)
+# The reviewed /opt/modules.sh is part of the final image. Run an ephemeral
+# copy that stages the exact same package from the local cache.
+sed -i 's|^RUN bash /opt/modules.sh |RUN cp /var/cache/apt/archives/asterisk-modules_*.deb /tmp/ \&\& sed "/^apt-get download asterisk-modules$/d" /opt/modules.sh > /tmp/offline \&\& bash /tmp/offline \&\& rm /tmp/offline |' Dockerfile
+grep -q 'bash /tmp/offline' Dockerfile
 {
     echo 'FROM teleagent-input-base:1 AS base'
     sed -n '/^FROM base AS pbx/,$p' Dockerfile | sed \
@@ -55,6 +62,7 @@ docker run --rm --network=none --cpus=2 --memory=1g --pids-limit=128 \
     done < /tmp/uris
   '
 (cd "$work/debs" && LC_ALL=C sha256sum *.deb) > "$out/guest.sha256"
+(cd "$out" && sha256sum --check "$work/known.sha256")
 tar --sort=name --owner=0 --group=0 --numeric-owner --mtime=@1797408000 \
     --mode='u=rwX,go=rX' -cf "$out/lab.tar" -C "$work" images.tar debs
 (cd "$out" && sha256sum lab.tar inputs.sha256 guest.sha256 snapshot.sha256)

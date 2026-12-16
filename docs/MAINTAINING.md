@@ -4,6 +4,35 @@ Use `POLICY.md` for trust and signing rules. This guide owns release-tool usage.
 Host operations, storage decisions and handset acceptance belong to the private
 homelab repository's Teleagent operations runbooks. Do not infer live state here.
 
+## Inspect the portable pilot
+
+The read-only comparison in `scripts/portable-review.py` accepts the three
+ZIP files pinned by `scripts/fixtures/portable-trial.json`. Use Python 3.11
+or later in a disposable workspace. Keep the original ZIPs intact.
+
+```sh
+set -eu
+dir=$(mktemp -d)
+for key in a b scan; do
+  id=$(jq -er --arg key "$key" '.artifacts[$key]' scripts/fixtures/portable-trial.json)
+  gh api "repos/javAlborz/teleagent/actions/artifacts/$id/zip" > "$dir/$key.zip"
+done
+python3 -I -B scripts/portable-review.py "$dir"
+```
+
+The script compares the uncompressed bundles byte for byte and validates
+both image indexes, layer digests, runtime identities and package inventory
+digests against the recorded application scan. It never unpacks or runs
+the application. GitHub artifacts expire. A missing input ends the check.
+The inventory and scan come from the application workflow. They cannot
+establish independent scan freshness, source provenance or build isolation.
+
+The pilot has no release record. Before a production release, apply the
+requirements in `POLICY.md` to all three images, offline packages and the
+installer, including independent builds and a verifier for the new format.
+Do not pass the pilot to the single-voice release workflow or the installer
+on an existing host.
+
 ## Release records and common code
 
 `releases/vN.json` is the reviewed source of release-specific verification data:

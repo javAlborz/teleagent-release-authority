@@ -1,0 +1,22 @@
+{
+  "a": "c3a114fbd94e4e88415156e51c423a1b558a4b7a9ff13dc5d9299c2994325077",
+  "application": "cdce93cbbc7c5c096b992eec0b0a3656eeab9b03",
+  "artifacts": {
+    "a": 17057325155,
+    "b": 17055972973,
+    "scan": 17056965811
+  },
+  "b": "6c3edbc4910c5b8ddc73e1d1caddf3954d7bf9eb1f8e3c13c4f29a59397182ec",
+  "bundle": "c0ac6cd9415b420fcfbe8c066988320ec19036c358012de7d82da25d62d91dc2",
+  "images": {
+    "controller": "c6a6137ee9bd1f6b7198fb6110426328a682794a14cd2f97e4e84ced4cfc178a",
+    "pbx": "d5fa1eafbc1e2e01a657e21cf7298b80bdd41bff75947edf04a3fb8f4b19b9af",
+    "voice": "1d52b9eaf5b46c598695b932baa44c500333179af1a04a8c841ad949178cce2c"
+  },
+  "infrastructure": "1b0b4b564b0efb44d855cf35c5f7e8741a859e90",
+  "portableTree": "c86b83e2aee19845217b3e3b07ee041221ac9665",
+  "releaseApproved": false,
+  "run": 49921154935,
+  "scan": "aae55f1116de4fc4cdf73d0f904cc30a959449dbd04aca81d67748098323cb4d",
+  "sourceHead": "4a91565d457034ad4c2b2bf18c023e6ff55251e5"
+}

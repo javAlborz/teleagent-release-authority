@@ -1,0 +1,81 @@
+name: Portable offline diagnostics
+on:
+  push:
+    branches: [ops/portable-offline]
+    paths:
+      - '.github/workflows/portable-offline.yml'
+      - 'scripts/portable-offline.sh'
+      - 'scripts/fixtures/portable-trial.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replica:
+    if: github.repository_id == '1383172221' && github.ref == 'refs/heads/ops/portable-offline'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        replica: [a, b]
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: javAlborz/teleagent
+          ref: cdce93cbbc7c5c096b992eec0b0a3656eeab9b03
+          path: source
+          persist-credentials: false
+      - name: Fetch signed package indexes and build without network access to package scripts
+        run: bash scripts/portable-offline.sh
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: diagnostic-${{ matrix.replica }}
+          path: ${{ runner.temp }}/result
+          retention-days: 2
+          if-no-files-found: error
+  compare:
+    needs: replica
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: javAlborz/teleagent
+          ref: cdce93cbbc7c5c096b992eec0b0a3656eeab9b03
+          path: source
+          persist-credentials: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          path: replicas
+      - name: Require matching inputs and outputs, then scan on a fresh machine
+        run: |
+          set -euo pipefail
+          stamp=scripts/fixtures/portable-trial.json
+          test "$(git -C source rev-parse HEAD:portable)" = "$(jq -er .portableTree "$stamp")"
+          for file in lab.tar guest.sha256 snapshot.sha256 inputs.sha256; do
+            cmp "replicas/diagnostic-a/$file" "replicas/diagnostic-b/$file"
+          done
+          echo "$(jq -er .bundle "$stamp")  replicas/diagnostic-a/lab.tar" | sha256sum --check
+          bash source/portable/audit-lab.sh replicas/diagnostic-a/lab.tar
+          jq -e --slurpfile pins "$stamp" '
+            .releaseApproved == false and .sha256 == $pins[0].bundle
+            and (.images | keys) == ($pins[0].images | keys)
+            and all(.images | to_entries[]; .key as $role |
+              .value.digest == ("sha256:" + $pins[0].images[$role])
+              and .value.secrets == 0 and .value.findings == [])' "$RUNNER_TEMP/portable-audit/summary.json"
+          mkdir review
+          cp replicas/diagnostic-a/*.sha256 "$RUNNER_TEMP"/portable-audit/{summary,*-packages}.json review/
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: portable-offline-observation
+          path: review
+          retention-days: 30
+          if-no-files-found: error

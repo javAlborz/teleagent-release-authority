@@ -7,6 +7,8 @@ on:
       - 'scripts/release-tool.py'
       - 'scripts/test_release_engine.py'
       - 'scripts/portable-review.py'
+      - 'scripts/portable-offline.sh'
+      - '.github/workflows/portable-offline.yml'
       - 'scripts/test_portable_review.py'
       - 'scripts/fixtures/portable-trial.json'
       - 'scripts/test_release_workflow_bindings.py'
@@ -47,6 +49,7 @@ jobs:
         run: |
           python3 -I -B scripts/test_release_engine.py
           python3 -I -B scripts/test_portable_review.py
+          bash -n scripts/portable-offline.sh
           python3 -I -B scripts/test_release_workflow_bindings.py
           python3 -I -B scripts/test_verify_v87_voice_scan.py
           python3 -I -B scripts/test_project_v86_security_packages.py

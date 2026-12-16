@@ -33,6 +33,30 @@ installer, including independent builds and a verifier for the new format.
 Do not pass the pilot to the single-voice release workflow or the installer
 on an existing host.
 
+## Rebuild the portable pilot
+
+The `Portable offline diagnostics` workflow runs on the
+`ops/portable-offline` branch in the authority repository. It has read-only
+access and uses the public application tree pinned by the trial record.
+Inspect the exact pushed revision and both runner identities in Actions.
+
+Each replica obtains the base image by digest. The acquisition stage uses
+the base image's APT tools to verify Ubuntu's signatures and the three
+pinned InRelease hashes, then downloads the packages without installing
+them. The build reuses the authenticated APT lists. Package scripts see
+only loopback and a temporary package cache. A missing package fails the
+build. The separate comparison job checks both input lists, the 24 guest
+packages and the entire result against the existing application trial.
+It scans the exact images on a fresh machine and rejects reported high or
+critical findings, detected secrets or a changed image selection.
+
+Save the small `portable-offline-observation` artifact with its run,
+commit and ZIP hash before expiry. It records the candidate input hashes
+and package inventories. It contains no signature and has no path to a
+production installer. These are measurements of the existing pilot.
+They do not satisfy the pre-execution quota, isolation, lifetime and cleanup
+evidence required for a release build by `POLICY.md`.
+
 ## Release records and common code
 
 `releases/vN.json` is the reviewed source of release-specific verification data:

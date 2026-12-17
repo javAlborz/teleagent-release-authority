@@ -7,7 +7,10 @@ on:
       - 'scripts/release-tool.py'
       - 'scripts/test_release_engine.py'
       - 'scripts/portable-review.py'
-      - 'scripts/portable-offline.sh'
+      - 'scripts/portable-*.sh'
+      - 'scripts/portable-package.py'
+      - 'scripts/fixtures/portable-kubernetes.json'
+      - '.github/workflows/portable-qualification.yml'
       - '.github/workflows/portable-offline.yml'
       - 'scripts/test_portable_review.py'
       - 'scripts/fixtures/portable-trial.json'
@@ -49,7 +52,8 @@ jobs:
         run: |
           python3 -I -B scripts/test_release_engine.py
           python3 -I -B scripts/test_portable_review.py
-          bash -n scripts/portable-offline.sh
+          for program in scripts/portable-*.sh; do bash -n "$program"; done
+          python3 -I -B scripts/portable-package.py --help
           python3 -I -B scripts/test_release_workflow_bindings.py
           python3 -I -B scripts/test_verify_v87_voice_scan.py
           python3 -I -B scripts/test_project_v86_security_packages.py

@@ -187,3 +187,29 @@ Keep preparation remote and small on Hermes: source, manifests and receipts are
 enough until staging is admitted. Do not keep another bundle/image download for
 each diagnostic run. Never remove archives, extracted releases, runtime images,
 session state or incident evidence based on this guide alone.
+
+## Portable Compose and Kubernetes qualification
+
+The Portable KVM qualification workflow runs two independent hosted builds.
+Use manual dispatch on main to replay the pinned trial. The trial branch may
+also run while preparing a review. All jobs have read-only repository access.
+The application, Ubuntu guest, package inventory, source and tool hashes are
+fixed for this diagnostic. Check the upstream origin and changes individually
+before refreshing a pin. Never update a hash to silence an unexpected mismatch.
+
+Acquisition uses the runner network to retrieve data. Package installation
+and application builds run in disposable KVM guests with no network adapter.
+The host verifies the output digest before parsing it, checks every OCI role,
+and packages source blobs directly from Git. Each candidate contains lab.tar,
+the installer, the two deployment profiles, and the locked owner broker source.
+Dependencies for the optional broker still require a separately trusted
+installation on the agent host. No private infrastructure or live state is
+included. The two candidate archives and all deterministic receipts must
+match byte for byte. The comparison retains the small unsigned-qualification
+artifact for 30 days and the two large build artifacts for three days.
+
+Review candidate-summary.json and candidate.json alongside the specific
+workflow run, repository identities and source revision. A successful trial
+supplies reproducibility evidence only. It has no signer, no permission to
+approve a release and no consumer or node admission. The complete requirements
+in POLICY.md, including the independent fresh inventory review, still apply.

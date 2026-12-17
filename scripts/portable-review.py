@@ -97,6 +97,8 @@ def check_oci(stream, pin):
                 == 'docker.io/library/' + tag, 'role binding')
         role = role[1]
         subjects.add(role)
+        if 'manifests' in pin:
+            require(entry['digest'] == 'sha256:' + pin['manifests'][role], 'manifest identity')
         manifest = objects[ref(entry, 'manifest.v1+json')]
         require(len(manifest['layers']) == 1, 'layer count')
         layer = ref(manifest['layers'][0], 'layer.v1.tar')

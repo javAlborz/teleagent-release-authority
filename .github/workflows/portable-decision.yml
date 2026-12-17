@@ -1,0 +1,142 @@
+name: Portable release evidence and decision
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/portable-decision.yml'
+      - 'scripts/portable-decision.py'
+      - 'scripts/test_portable_decision.py'
+      - 'scripts/fixtures/portable-decision.json'
+  workflow_dispatch:
+    inputs:
+      review:
+        description: Exact SHA-256 of the owner-selected input review
+        required: true
+        type: string
+      authorize:
+        description: Request a signed portable decision after validation
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: read
+env:
+  PORTABLE_REVIEW: ${{ inputs.review }}
+jobs:
+  evidence:
+    if: github.repository_id == '1383172221' && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Exercise refusal cases
+        run: python3 -I -B scripts/test_portable_decision.py
+      - name: Retrieve both pinned independent builds and verify their receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I -B scripts/portable-decision.py prepare "$RUNNER_TEMP"
+      - name: Scan the selected images independently with the pinned scanner
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          set -euo pipefail
+          bash "$RUNNER_TEMP/inputs/audit.sh" "$RUNNER_TEMP/inputs/lab.tar"
+          mkdir -m 0700 "$RUNNER_TEMP/scan"
+          cd "$RUNNER_TEMP/portable-audit"
+          install -m 0400 cache/db/metadata.json summary.json {pbx,controller,voice}{,-packages}.json "$RUNNER_TEMP/scan/"
+          cd "$GITHUB_WORKSPACE"
+          python3 -I -B scripts/portable-decision.py scan "$RUNNER_TEMP"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: portable-clean-reports
+          path: ${{ runner.temp }}/scan/
+          retention-days: 7
+          if-no-files-found: error
+  sign:
+    needs: evidence
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.ref_protected && inputs.authorize && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: portable-clean-reports
+          path: ${{ runner.temp }}/scan
+      - name: Recheck each unsigned archive, report and source before the decision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I -B scripts/portable-decision.py sign "$RUNNER_TEMP"
+      - name: Attest only the approved archive
+        id: attest
+        uses: actions/attest@f7c74d28b9d84cb8768d0b8ca14a4bac6ef463e6
+        with:
+          subject-path: ${{ runner.temp }}/release/teleagent-release.tar
+          predicate-type: https://github.com/javAlborz/teleagent-release-authority/attestations/portable-decision/v1
+          predicate-path: ${{ runner.temp }}/release/decision.json
+      - name: Keep the exact Sigstore bundle
+        env:
+          ATTESTATION: ${{ steps.attest.outputs.bundle-path }}
+        run: install -m 0400 "$ATTESTATION" "$RUNNER_TEMP/release/attestation.json"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: portable-signed-subject
+          path: ${{ runner.temp }}/release/
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: error
+  consume:
+    needs: sign
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.ref_protected && inputs.authorize && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      actions: read
+      attestations: read
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: portable-clean-reports
+          path: ${{ runner.temp }}/scan
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: portable-signed-subject
+          path: ${{ runner.temp }}/release
+      - name: Verify the exact protected workflow and compare the signed decision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          release="$RUNNER_TEMP/release"
+          test "$(find "$release" -mindepth 1 | wc -l)" = 3
+          gh attestation verify "$release/teleagent-release.tar" \
+            --bundle "$release/attestation.json" \
+            --repo javAlborz/teleagent-release-authority \
+            --signer-workflow javAlborz/teleagent-release-authority/.github/workflows/portable-decision.yml \
+            --signer-digest "$GITHUB_SHA" --source-digest "$GITHUB_SHA" \
+            --source-ref refs/heads/main --deny-self-hosted-runners \
+            --cert-oidc-issuer https://token.actions.githubusercontent.com \
+            --predicate-type https://github.com/javAlborz/teleagent-release-authority/attestations/portable-decision/v1 \
+            --format json > "$RUNNER_TEMP/verified.json"
+          python3 -I -B scripts/portable-decision.py consume "$RUNNER_TEMP"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: portable-verified-release
+          path: ${{ runner.temp }}/release/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0

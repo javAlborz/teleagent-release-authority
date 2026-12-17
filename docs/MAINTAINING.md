@@ -217,3 +217,38 @@ workflow run, repository identities and source revision. A successful trial
 supplies reproducibility evidence only. It has no signer, no permission to
 approve a release and no consumer or node admission. The complete requirements
 in POLICY.md, including the independent fresh inventory review, still apply.
+
+## First portable decision
+
+The portable decision workflow accepts a single archived qualification.
+The signed subject contains the same phone images, operator files, standalone
+installer and owner broker source used for both deployment profiles. Its
+portable predicate is separate from the existing voice-only decisions.
+Do not feed a portable archive to a Hermes voice upgrade operator.
+
+The selected fixture commits to the local review, the private infrastructure
+revision and file set, public source tree, build policy, pinned upstream
+roots, two isolated jobs, complete archive, source manifest and all three
+package inventories. The local review preserves the original failed scan.
+No earlier report authorizes signing. Any change to these inputs requires
+new review and updated selection. A fresh scanner database is expected.
+
+1. Review the exact fixture and source review hash with the owner. Check
+   the private infrastructure file set locally. Keep private repository
+   credentials out of the public jobs.
+2. Run the evidence job on a PR before merging. It downloads both exact builds
+   and the comparison record and verifies the archive without executing it.
+3. After merge, dispatch from protected main with the review digest and
+   authorization disabled. The read-only scanner uses the pinned script in
+   the checked archive on a fresh runner. It checks all raw Trivy reports
+   against the reviewed package hashes. Resolve findings without exceptions.
+4. Confirm the application PR is merged with the exact selected tree.
+   Dispatch anew with the selected review digest and authorization enabled.
+   Each signing attempt requires a new run, two unexpired build artifacts,
+   the fresh scan and the merged application. Never reuse an earlier attempt.
+5. The signing job rechecks the hosted jobs, input subjects and reports on
+   its own runner. A third runner checks the Sigstore issuer, signer workflow,
+   protected revision, exact file, decision, report freshness and selection.
+   Only portable-verified-release has the consumer record. Verify the archive
+   and attestation again on receipt and require separate host admission.
+   Keep the single-writer, local recovery and handset checks in force.

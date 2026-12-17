@@ -9,6 +9,10 @@ on:
       - 'scripts/portable-review.py'
       - 'scripts/portable-*.sh'
       - 'scripts/portable-package.py'
+      - 'scripts/portable-decision.py'
+      - 'scripts/test_portable_decision.py'
+      - 'scripts/fixtures/portable-decision.json'
+      - '.github/workflows/portable-decision.yml'
       - 'scripts/fixtures/portable-kubernetes.json'
       - '.github/workflows/portable-qualification.yml'
       - '.github/workflows/portable-offline.yml'
@@ -52,6 +56,7 @@ jobs:
         run: |
           python3 -I -B scripts/test_release_engine.py
           python3 -I -B scripts/test_portable_review.py
+          python3 -I -B scripts/test_portable_decision.py
           for program in scripts/portable-*.sh; do bash -n "$program"; done
           python3 -I -B scripts/portable-package.py --help
           python3 -I -B scripts/test_release_workflow_bindings.py

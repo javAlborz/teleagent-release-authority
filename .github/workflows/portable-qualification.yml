@@ -1,0 +1,57 @@
+name: Portable KVM qualification
+on:
+  push:
+    branches: [ops/portable-qualification]
+    paths:
+      - '.github/workflows/portable-qualification.yml'
+      - 'scripts/portable-*.sh'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.repository_id == '1383172221' && github.ref == 'refs/heads/ops/portable-qualification'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        replica: [a, b]
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: javAlborz/teleagent
+          ref: ca3b8b22497fa01815794148fc009a05e2a764ef
+          path: source
+          persist-credentials: false
+      - name: Acquire the pinned Ubuntu image, signed indexes and package data
+        run: bash scripts/portable-acquire.sh
+      - name: Run package scripts inside an offline guest with bounded storage and lifetime
+        run: bash scripts/portable-isolate.sh
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: isolated-${{ matrix.replica }}
+          path: ${{ runner.temp }}/result
+          retention-days: 3
+          if-no-files-found: error
+  compare:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          path: input
+      - name: Compare both independent guests and all deterministic subjects
+        run: |
+          set -euo pipefail
+          for name in lab.tar packages.sha256 sources.sha256 tools.sha256 isolation.txt; do
+            cmp "input/isolated-a/$name" "input/isolated-b/$name"
+          done
+          cd input/isolated-a
+          grep -Fx 'offlineGuest=pass outputVerified=true cgroupRemoved=true releaseApproved=false' isolation.txt
+          sha256sum lab.tar *.sha256
+          echo '62e0aa83fd7014960daa13d803cc0b95d2c9b571a106ef1a0dceedfd00fd17d5  lab.tar' | sha256sum --check

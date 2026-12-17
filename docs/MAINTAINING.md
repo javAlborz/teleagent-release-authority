@@ -199,6 +199,10 @@ before refreshing a pin. Never update a hash to silence an unexpected mismatch.
 
 Acquisition uses the runner network to retrieve data. Package installation
 and application builds run in disposable KVM guests with no network adapter.
+Before export each guest uses the application installer to load the bundle
+and check Docker's reported identity for all three roles. On fresh Docker 29
+installations this covers the containerd manifest descriptor. The classic
+Docker image store reports the configuration digest. Preserve both tests.
 The host verifies the output digest before parsing it, checks every OCI role,
 and packages source blobs directly from Git. Each candidate contains lab.tar,
 the installer, the two deployment profiles, and the locked owner broker source.

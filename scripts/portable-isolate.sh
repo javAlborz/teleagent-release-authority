@@ -68,6 +68,7 @@ tr -cd '\12\15\40-\176' < scratch/verdict |tr -d '\r' > scratch/status
 # Only bounded observation lines from the disposable serial port.
 tail -c 2600 scratch/status |sed 's/^/guest | /'
 grep -Fx 'OFFLINE 2 12GiB ro-input 1GiB-output' scratch/status
+grep -Fx 'PASS installer verified all imported image identities' scratch/status
 size=$(awk '$1=="RESULT" && NF==2 {print $2}' scratch/status)
 [[ $size =~ ^[0-9]{9}$ && $size -le 805306368 && $size -ge 400000000 ]]
 head -c "$size" scratch/output > "$RUNNER_TEMP/result/lab.tar"

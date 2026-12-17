@@ -5,12 +5,14 @@ on:
     paths:
       - '.github/workflows/portable-qualification.yml'
       - 'scripts/portable-*.sh'
+      - 'scripts/portable-*.py'
+      - 'scripts/fixtures/portable-kubernetes.json'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   build:
-    if: github.repository_id == '1383172221' && github.ref == 'refs/heads/ops/portable-qualification'
+    if: github.repository_id == '1383172221' && (github.ref == 'refs/heads/ops/portable-qualification' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
@@ -31,6 +33,11 @@ jobs:
         run: bash scripts/portable-acquire.sh
       - name: Run package scripts inside an offline guest with bounded storage and lifetime
         run: bash scripts/portable-isolate.sh
+      - name: Independently verify OCI objects and assemble a portable unsigned candidate
+        run: |
+          set -euo pipefail
+          python3 -I -B scripts/portable-package.py source "$RUNNER_TEMP/result"
+          mv "$RUNNER_TEMP/result/lab.tar" "$RUNNER_TEMP/admit/"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: isolated-${{ matrix.replica }}
@@ -48,10 +55,23 @@ jobs:
       - name: Compare both independent guests and all deterministic subjects
         run: |
           set -euo pipefail
-          for name in lab.tar packages.sha256 sources.sha256 tools.sha256 isolation.txt; do
+          for name in teleagent-candidate.tar candidate.json candidate-summary.json packages.sha256 sources.sha256 tools.sha256 isolation.txt; do
             cmp "input/isolated-a/$name" "input/isolated-b/$name"
           done
           cd input/isolated-a
           grep -Fx 'offlineGuest=pass outputVerified=true cgroupRemoved=true releaseApproved=false' isolation.txt
-          sha256sum lab.tar *.sha256
-          echo '62e0aa83fd7014960daa13d803cc0b95d2c9b571a106ef1a0dceedfd00fd17d5  lab.tar' | sha256sum --check
+          cat candidate-summary.json
+          jq -e '.releaseApproved == false and .files > 0' candidate-summary.json
+          jq -r '(.candidate + "  teleagent-candidate.tar"), (.manifest + "  candidate.json")' candidate-summary.json | sha256sum --check
+          tar -xOf teleagent-candidate.tar candidate.json | cmp - candidate.json
+          tar -xOf teleagent-candidate.tar lab.tar | sha256sum | grep -Fx '62e0aa83fd7014960daa13d803cc0b95d2c9b571a106ef1a0dceedfd00fd17d5  -'
+          sha256sum *.sha256
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: unsigned-qualification
+          path: |
+            input/isolated-a/*.json
+            input/isolated-a/*.sha256
+            input/isolated-a/isolation.txt
+          retention-days: 30
+          if-no-files-found: error

@@ -50,4 +50,8 @@ cp "$root/scripts/portable-guest.sh" guest.sh
 find portable deploy -type f -print0 |LC_ALL=C sort -z |xargs -0 sha256sum > sources.sha256
 sha256sum install.sh guest.sh >>sources.sha256
 sha256sum sources.sha256
+sha256sum --check <<'PIN'
+56c12e088ad8217bc238411a8028b23a33ef704e8efccf35eee08346010f49e9  packages.sha256
+8c3c6dfb0f8e4b6121c95d6a3e7ba974faa8e73e02eb5e5f8530cd20c87f3ce6  sources.sha256
+PIN
 cp sources.sha256 "$RUNNER_TEMP/result/"

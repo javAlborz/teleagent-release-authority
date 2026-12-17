@@ -5,6 +5,7 @@ umask 077
 cd "$RUNNER_TEMP/admit"
 [[ $(stat -c '%u' .) == "$UID" && -c /dev/kvm ]]
 sha256sum /usr/bin/qemu-system-x86_64 /usr/bin/qemu-img /usr/bin/genisoimage > "$RUNNER_TEMP/result/tools.sha256"
+echo "a11bc0870989619f49e9b7dc690a1e6ce527e0ceee85c89995129cbe9392b6a3  $RUNNER_TEMP/result/tools.sha256" | sha256sum --check
 printf 'instance-id: qualified-phone\nlocal-hostname: offline-test\n' > meta-data
 printf 'version: 2\nethernets: {}\n' > network-config
 cat >user-data <<'USER'

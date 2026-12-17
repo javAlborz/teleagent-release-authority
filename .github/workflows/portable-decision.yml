@@ -39,11 +39,16 @@ jobs:
         run: python3 -I -B scripts/portable-decision.py prepare "$RUNNER_TEMP"
       - name: Scan the selected images independently with the pinned scanner
         if: github.event_name == 'workflow_dispatch'
+        # Fetch the published database directly. Application CI also
+        # checks these images using the scanner's default mirror.
+        env:
+          TRIVY_DB_REPOSITORY: ghcr.io/aquasecurity/trivy-db:2
         run: |
           set -euo pipefail
           bash "$RUNNER_TEMP/inputs/audit.sh" "$RUNNER_TEMP/inputs/lab.tar"
           mkdir -m 0700 "$RUNNER_TEMP/scan"
           cd "$RUNNER_TEMP/portable-audit"
+          jq -c '{UpdatedAt,NextUpdate}' cache/db/metadata.json
           install -m 0400 cache/db/metadata.json summary.json {pbx,controller,voice}{,-packages}.json "$RUNNER_TEMP/scan/"
           cd "$GITHUB_WORKSPACE"
           python3 -I -B scripts/portable-decision.py scan "$RUNNER_TEMP"

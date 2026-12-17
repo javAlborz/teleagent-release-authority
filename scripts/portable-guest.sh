@@ -60,5 +60,15 @@ cd /build
 tar --sort=name --owner=0 --group=0 --numeric-owner --mtime=@1797408000 \
     --mode='u=rwX,go=rX' -cf lab.tar images.tar debs
 sha256sum lab.tar
+# Exercise the exact installer against Ubuntu's Docker store before export.
+# Import only the three local images, without creating any phone services.
+python3 -I -B - <<'PY'
+from pathlib import Path
+import runpy
+installer = runpy.run_path('/mnt/data/deploy/portable/setup.py')
+installer['load_bundle'](Path('/build/lab.tar'))
+installer['check_images']()
+print('PASS installer verified all imported image identities')
+PY
 dd if=lab.tar of=/dev/vdc bs=1M conv=fsync status=none
 echo "RESULT $(stat -c %s lab.tar)"

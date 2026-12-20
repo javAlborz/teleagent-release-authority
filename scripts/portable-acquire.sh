@@ -4,8 +4,8 @@ set -euo pipefail
 umask 022
 [[ $RUNNER_ENVIRONMENT == github-hosted && $GITHUB_REPOSITORY_ID == 1383172221 ]]
 root=$(git rev-parse --show-toplevel)
-[[ $(git -C source rev-parse HEAD:portable) == 20f90d00f9611481741cc4c11d3130cb751e9860 ]]
-[[ $(git -C source rev-parse HEAD:deploy/portable) == d26e752ae6cb745d4970f8d47984ea7e187d4a8f ]]
+[[ $(git -C source rev-parse HEAD:portable) == a94b1e2f05db67f916b753eb6540c74723ff0418 ]]
+[[ $(git -C source rev-parse HEAD:deploy/portable) == 1634f0a5d05c5db01fe6590ab991975a47ab4d4d ]]
 [[ -c /dev/kvm && $(df -Pk "$RUNNER_TEMP"|awk 'END{print $4}') -ge 15728640 ]]
 sudo apt-get update -qq
 sudo apt-get install -y --no-install-recommends genisoimage qemu-system-x86 qemu-utils seabios
@@ -52,6 +52,6 @@ sha256sum install.sh guest.sh >>sources.sha256
 sha256sum sources.sha256
 sha256sum --check <<'PIN'
 56c12e088ad8217bc238411a8028b23a33ef704e8efccf35eee08346010f49e9  packages.sha256
-4549c9db89acf9cb9c44a6da1ac118893026d960d30bba5107fd97615875fb4b  sources.sha256
+669ee958837cc995f0ea681012a4f657eb47f6bfdbefdda310c683dc5efa6777  sources.sha256
 PIN
 cp sources.sha256 "$RUNNER_TEMP/result/"

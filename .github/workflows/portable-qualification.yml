@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           repository: javAlborz/teleagent
-          ref: 65b30316661d64f5397ef9a5af958e6279963878
+          ref: 107095871f74a2ccf44a9fc9fb2414e14136da32
           path: source
           persist-credentials: false
       - name: Acquire the pinned Ubuntu image, signed indexes and package data
@@ -64,7 +64,7 @@ jobs:
           jq -e '.releaseApproved == false and .files > 0' candidate-summary.json
           jq -r '(.candidate + "  teleagent-candidate.tar"), (.manifest + "  candidate.json")' candidate-summary.json | sha256sum --check
           tar -xOf teleagent-candidate.tar candidate.json | cmp - candidate.json
-          tar -xOf teleagent-candidate.tar lab.tar | sha256sum | grep -Fx 'fc02adaffb0bbbebdd1088a4326cc94267a6dc3fa7b8e380b5f25e5426e70457  -'
+          tar -xOf teleagent-candidate.tar lab.tar | sha256sum | grep -Fx '4926f5e4559da88c70edc7d6487440183f9278c939b21b7cb4a0f57e984dd83f  -'
           sha256sum *.sha256
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:

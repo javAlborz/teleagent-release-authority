@@ -1,31 +1,31 @@
 {
-  "application": "1dc43fb9cff6c468d6ed8764c85ac3900fb5fa58",
+  "application": "73893d039eedf802475fa8bde7850b7d0adcd6a6",
   "artifacts": {
     "isolated-a": {
-      "digest": "sha256:682ccd801e51a598890c07fc716db2f6b441d75a4b5441d2d404272ee474baeb",
-      "id": 17848450424,
-      "size_in_bytes": 263886429
+      "digest": "sha256:eaae60ffa78d58d5479b301f7ed5a6ccd789871a8ed9eaa7f525898a981bd604",
+      "id": 17852252243,
+      "size_in_bytes": 263890663
     },
     "isolated-b": {
-      "digest": "sha256:51eb6fefa75c63d2b57f593e3962e0d1af40774159fa76529af8f4e7118c2dc2",
-      "id": 17846989205,
-      "size_in_bytes": 263886429
+      "digest": "sha256:63fb2603f367f0b76fadd7a015362f0a5ebbe4a55eb37e582e030ccc92c3fc69",
+      "id": 17852975160,
+      "size_in_bytes": 263890663
     },
     "unsigned-qualification": {
-      "digest": "sha256:81f89947690a3010b1efe6e779593b6de8a62f39f3261ddbc43c2e64aa8d54bf",
-      "id": 17847919159,
+      "digest": "sha256:8837f48de36ca55d52c1b90c4f3fcb04d3b3b3cbc56a057086689134627d61d8",
+      "id": 17851299515,
       "size_in_bytes": 16055
     }
   },
   "audit": "c23fcebbb5ad7efafbb75350af8634dafb1030bf39246b83e2d2da009fc727b7",
-  "authority": "75b0dbd9db2b2ce336793a3c97a93da2693206a5",
+  "authority": "72416d0a13668cd32bed3937b2cd5a1bfa7a6153",
   "base": "ubuntu:24.04@sha256:b70dd3c4c01054b2d52f59986b17a9b070612a0a8eee1bc8a8dde885bd120e18",
-  "build": "2813471c741d21ba23979d9ec7bc67fb8e031e40",
+  "build": "2d9d7386514e216376424388fc3b52e135d676cf",
   "candidate": {
     "bytes": 558049280,
-    "candidate": "4bc464ea5a0be5d9352d7ec8f8830186a34bc8054ead295c52f944d8f66b549f",
+    "candidate": "865c436b0b5ddf6241f1223dffc943ecaeabb22a585e3ab33d653ed20d343b45",
     "files": 93,
-    "manifest": "30978ee90d1980c256cc9703f21b436e96970b419512e4103165da270ac87061",
+    "manifest": "8d0985d661b3d57d5afa484957be5fe5368896acfa869a7871a2879db5ec0f03",
     "releaseApproved": false
   },
   "indexes": [
@@ -33,11 +33,11 @@
     "623d2318f34b3ecd834145acd24095f00c1efec525bbf6bd8996863661062161  snapshot.ubuntu.com_ubuntu_20261217T100000Z_dists_noble-updates_InRelease",
     "c702a437e4788f2011077df1ce0da203b042958cdc467a19768602d873bfc3ec  snapshot.ubuntu.com_ubuntu_20261217T100000Z_dists_noble-security_InRelease"
   ],
-  "infra": "5c56641a55a0d43b95a3d72c93e5bd0c35e51c02",
-  "infraFiles": "a9c26f9a34e125edcd92645ef563cbaf031765804c2fcb478de00c54f854eb3d",
+  "infra": "b723c694bdfe31141a76d047c904ab041b2df5a2",
+  "infraFiles": "d14cd8c0e673ede73143eaac308c0c0efff99790db43c3dcb87ea83d9daf484e",
   "inventories": {
     "controller": {
-      "digest": "sha256:a9d70ec9ae3312760c8961c5a120c43819b81825baefbbb175efa64d1431f9ef",
+      "digest": "sha256:51f83e1841be4a93e22d8ee34e6101c3a6b1e59e25be2b75b2100ce6d25991db",
       "inventory": "139c386a17adc5580670a1f3c3edd143f7708f41b820ac6319ddccf2ebc6975d",
       "packages": 106
     },
@@ -53,9 +53,9 @@
     }
   },
   "jobs": {
-    "build (a)": 160089307486,
-    "build (b)": 160089307049,
-    "compare": 160091538712
+    "build (a)": 160124507329,
+    "build (b)": 160124507022,
+    "compare": 160126671008
   },
   "origins": {
     "scanner": "binary and archive pinned by digest",
@@ -64,26 +64,26 @@
     "ubuntu-cloud-image": "digest pinned, no independent signature verification"
   },
   "policy": {
-    ".github/workflows/portable-qualification.yml": "2cff0812b67302922636a8cbcc75daf5800c101dadce3cd198af6c92ddb48b74",
+    ".github/workflows/portable-qualification.yml": "f589450755553f45288b4cf48de2fd37120305c55e8929b3aff21d4f90f090a8",
     "POLICY.md": "df17c0b21a784b62694ed41992256f3f664902394d519a560cce554a7596b7ab",
-    "scripts/fixtures/portable-kubernetes.json": "5af8444d427229ca64b55d1946dee418cff1d764348a312c9899b9317ae717a1",
-    "scripts/portable-acquire.sh": "bf6606393c7002a35c21a7f100376f54370925653ddb87e45771176127b810d4",
+    "scripts/fixtures/portable-kubernetes.json": "961cb1236a1d279d50043ec07d9bd9fcfbc220a3b6cfa95b4b7a9c24ddec4989",
+    "scripts/portable-acquire.sh": "6c8997c17fa0458963779fd65c2cf183bcc1d02e0eac28e84b303b67659856e2",
     "scripts/portable-guest.sh": "2f110d5e108c546a17da492196853a3f0b52484776097c8dde4783369b5474da",
-    "scripts/portable-isolate.sh": "70ab5a9a92cb327cc7ac0a5e2e438d49ecd5a3ea37426237f5f9fd30e90fa134",
+    "scripts/portable-isolate.sh": "034e7e3c44133054fe4ec5e813f837495198c294ddc14a4032fba7cecf96a82f",
     "scripts/portable-package.py": "a65123cf53aea3bd576dd47ba3b9d0010d436800e91b95305620daa02c3d14f6",
     "scripts/portable-review.py": "4a7fa3f724703df0d09db258fd76ba0d23f9f057f62b8307ec46509caa0a2d83"
   },
   "receipts": {
-    "candidate-summary.json": "81762361641b3bc8ff29c1a5b2f599294351b9c65e3b1e57cbc5ef4e38d06522",
-    "candidate.json": "30978ee90d1980c256cc9703f21b436e96970b419512e4103165da270ac87061",
+    "candidate-summary.json": "b149ae8a2e5b3f024b014d5922259f62727ff8eb4ab8308dc82900bcde6aed4d",
+    "candidate.json": "8d0985d661b3d57d5afa484957be5fe5368896acfa869a7871a2879db5ec0f03",
     "isolation.txt": "45e9858e1ebad5a008f003f27cff92f4d37a7597d82bf31165b83585527b7b76",
     "packages.sha256": "56c12e088ad8217bc238411a8028b23a33ef704e8efccf35eee08346010f49e9",
-    "sources.sha256": "fe92de96e830e07b7efb48a81acb215fe9f2bf5b7f7ef9544d108d8681afe1f7",
+    "sources.sha256": "7ed787953dfc7d27e7623187150f7198d5fccb2eed65330243976ce605e65def",
     "tools.sha256": "a11bc0870989619f49e9b7dc690a1e6ce527e0ceee85c89995129cbe9392b6a3"
   },
-  "review": "3abc195fc43bad7c56759a61dfb9e4619867412fcbce1195f460afcbf3b94990",
-  "run": 51783853457,
+  "review": "91bd32d98ecc0e1c94937975a9167c1b28dabbdda8cdcd67ecc1075dac0b47d6",
+  "run": 51794891618,
   "schema": 1,
-  "tree": "3aadc3194d80adf86ac5694fc28648108db15c92",
+  "tree": "cad2a43500ba0552b1a7c09d7561be335d94a6f7",
   "workflow": 457798242
 }

@@ -19,7 +19,7 @@ AUTHORITY = 'javAlborz/teleagent-release-authority'
 APP = 'javAlborz/teleagent'
 WORKFLOW = '.github/workflows/portable-decision.yml'
 PREDICATE = 'https://github.com/' + AUTHORITY + '/attestations/portable-decision/v1'
-SELECTED = 'd6367b264c109899b91f22b09489c28f65d5d20d12706f14fd969029f385027e'
+SELECTED = '0bfe90f1aa628226c5be029d81a07e811c9d96190ef4527bf703c8050333ef2b'
 CHECK = runpy.run_path(str(ROOT/'scripts/portable-review.py'))
 require = CHECK['require']
 sha = CHECK['sha']
@@ -105,7 +105,7 @@ def github_checks(sel, check_merge):
         require(not item['expired'] and all(item[key]==v for key,v in chosen.items()),'stale or different artifact')
     if not check_merge:
         return None
-    pr = api(APP+'/pulls/144')
+    pr = api(APP+'/pulls/148')
     require(pr['merged'] is True and pr['head']['sha']==sel['application']
             and pr['head']['repo']['id']==pr['base']['repo']['id']==1205004484
             and pr['base']['ref']=='main' and api(target+pr['merge_commit_sha'])['tree']['sha']==sel['tree'],

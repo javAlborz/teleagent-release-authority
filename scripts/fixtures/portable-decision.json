@@ -1,31 +1,31 @@
 {
-  "application": "ddb846007850f5105322650c65648fb2ef364d49",
+  "application": "f38b137985546cefe6cb0050903c400ca16f3329",
   "artifacts": {
     "isolated-a": {
-      "digest": "sha256:7a4d71ff92edd0121cc2b8f177e21a417aa6210b90fa12be67c6925d9b8c2752",
-      "id": 18223906602,
-      "size_in_bytes": 263924677
+      "digest": "sha256:54dec3b9990f023529a3d62c3d22a33260707cb0f7e3d62b5e5e7cb250ec76a3",
+      "id": 18226928135,
+      "size_in_bytes": 264013810
     },
     "isolated-b": {
-      "digest": "sha256:fa1ebbb2364660bac8660a25c7af0af73c06e7e46e2bf2f7243913a666cfcb87",
-      "id": 18223692743,
-      "size_in_bytes": 263924677
+      "digest": "sha256:4a7ede60c2b1c1ff1fd4f56f3666b2ca6390e4be6d5315209b0c1fc23b5c7ddf",
+      "id": 18228162074,
+      "size_in_bytes": 264013810
     },
     "unsigned-qualification": {
-      "digest": "sha256:a3098188098c700abdf4acafe2e1be31ffdef77172e7cd9f7fbe87e329a28b9e",
-      "id": 18223103334,
-      "size_in_bytes": 16594
+      "digest": "sha256:4624d469c5032f991aeb73486f3b05a4ff7b3f032750eccc89741156f37a1116",
+      "id": 18226809323,
+      "size_in_bytes": 18829
     }
   },
   "audit": "c23fcebbb5ad7efafbb75350af8634dafb1030bf39246b83e2d2da009fc727b7",
-  "authority": "05b918085cc10b2e66bd5df837cd8cbb09e6aea0",
+  "authority": "89a20dba9ebc6c0b0157dcd94485b29091357ee2",
   "base": "ubuntu:24.04@sha256:b70dd3c4c01054b2d52f59986b17a9b070612a0a8eee1bc8a8dde885bd120e18",
-  "build": "9a10b720dd25dca969d9abc8fc71a31322240726",
+  "build": "135f98496db861ddc0bdc754431b2fa62347d80d",
   "candidate": {
-    "bytes": 558325760,
-    "candidate": "13094030e84a9196d36e1f40a6be01f70eb0102a312cc71522b1eff7c83e1412",
-    "files": 99,
-    "manifest": "9aa9c4b10d8db3d596ad529acd95996f0e102de03b19536312a35cc53ea4aec4",
+    "bytes": 558653440,
+    "candidate": "f726f64e7807c3a7f685e2ae576c9574f3ebbf0d2603ac9cb030200f46fcb74c",
+    "files": 104,
+    "manifest": "9c056e2fedd703ad1b8c827ab9a74df918ef4a511d345d3f4573604a57bf1bad",
     "releaseApproved": false
   },
   "indexes": [
@@ -33,29 +33,29 @@
     "623d2318f34b3ecd834145acd24095f00c1efec525bbf6bd8996863661062161  snapshot.ubuntu.com_ubuntu_20261217T100000Z_dists_noble-updates_InRelease",
     "c702a437e4788f2011077df1ce0da203b042958cdc467a19768602d873bfc3ec  snapshot.ubuntu.com_ubuntu_20261217T100000Z_dists_noble-security_InRelease"
   ],
-  "infra": "b83dbaf3c1862fe6e1909c995dcd84cfd9336fee",
-  "infraFiles": "19298bca4d96f8056d96ab22b883c3d4a879d8952ea7076e009a7252d6cdcbb9",
+  "infra": "1cc9aa8f4fc352d929e9004172e7ea6d876e6af0",
+  "infraFiles": "7f820b82b60c21888ad2d0bca9ab3af3c998468ec66bddd5435da4652fbeadaa",
   "inventories": {
     "controller": {
-      "digest": "sha256:0637f1f3ef6fa4665c7d9343e933bc3438f278f395799ada138aac5f3751dea9",
+      "digest": "sha256:a14a2efce9f12ad7c033389df82a4ec62de85a85bae8ccae19784ad0d119e540",
       "inventory": "139c386a17adc5580670a1f3c3edd143f7708f41b820ac6319ddccf2ebc6975d",
       "packages": 106
     },
     "pbx": {
-      "digest": "sha256:06b648444f24aa8956474ec77799a42b5f0fc7b750ce372af488743749d66279",
+      "digest": "sha256:5a084e1e4b1bdf7f3801cb7158dfc5956cbc9145a6e729932decbad7c22a4562",
       "inventory": "68b717d0316836bda2a39c215b5a32992118345cceb5ada84c12aede3f6a4426",
       "packages": 193
     },
     "voice": {
-      "digest": "sha256:fb9d10d05b789cbbb81a7a233e4e110e685f763a591eb26b4bc9032dd2a4098a",
+      "digest": "sha256:f07a4b20ca1fb2111f0babc7e4591aee35ac330595fb52d7b1fc2fb625ca1a12",
       "inventory": "6c4ad208c22773d429629c0fe3cbf96d098a5e2514d07e9187e7f590658a0b06",
       "packages": 109
     }
   },
   "jobs": {
-    "build (a)": 163124879525,
-    "build (b)": 163124878926,
-    "compare": 163128933233
+    "build (a)": 163152598646,
+    "build (b)": 163152598970,
+    "compare": 163163371302
   },
   "origins": {
     "scanner": "binary and archive pinned by digest",
@@ -64,26 +64,26 @@
     "ubuntu-cloud-image": "digest pinned, no independent signature verification"
   },
   "policy": {
-    ".github/workflows/portable-qualification.yml": "af6699bd5814fafbeb62ab019a74f3fea2c2c651e780cf0f6a9ef05dc560a9e9",
+    ".github/workflows/portable-qualification.yml": "77728825c171369ddada5ffa271656270f7d6f804388d393776540016ca3f05f",
     "POLICY.md": "df17c0b21a784b62694ed41992256f3f664902394d519a560cce554a7596b7ab",
-    "scripts/fixtures/portable-kubernetes.json": "8f30f58ff251fceeef04353c9047d4fd1055aef6d7cd2f0718d4403464e284c0",
-    "scripts/portable-acquire.sh": "8c170356d1d3ccd9d92f1ecbae0ff24b0f6bbe7a5440e277d977aa36cede539e",
+    "scripts/fixtures/portable-kubernetes.json": "64bf2d486b6e2089b7699e9e719ccf05e22e57f9d43b91ae989bef272371ead6",
+    "scripts/portable-acquire.sh": "f663818018186e1f11bfb0cef56c0d4abce910ce948d95fe211b531ccb1c4c84",
     "scripts/portable-guest.sh": "2f110d5e108c546a17da492196853a3f0b52484776097c8dde4783369b5474da",
-    "scripts/portable-isolate.sh": "97633649cb2ab97e8b60f509045bd563ea6d8490d3752907ade5d82849b82d7d",
+    "scripts/portable-isolate.sh": "f0b3ec3f01e66591a7882a3a367b2ba3120fe024c5d24b6673ec25fdadf74d4c",
     "scripts/portable-package.py": "a65123cf53aea3bd576dd47ba3b9d0010d436800e91b95305620daa02c3d14f6",
     "scripts/portable-review.py": "4a7fa3f724703df0d09db258fd76ba0d23f9f057f62b8307ec46509caa0a2d83"
   },
   "receipts": {
-    "candidate-summary.json": "51c90dd630cf02d410bb748a876abf7b427988afdfef714c2a4e46910e633063",
-    "candidate.json": "9aa9c4b10d8db3d596ad529acd95996f0e102de03b19536312a35cc53ea4aec4",
+    "candidate-summary.json": "6d108497693ee07658a89bbfe84f4ff057c2bb885b9eb5ea9922d5fef89f5c53",
+    "candidate.json": "9c056e2fedd703ad1b8c827ab9a74df918ef4a511d345d3f4573604a57bf1bad",
     "isolation.txt": "45e9858e1ebad5a008f003f27cff92f4d37a7597d82bf31165b83585527b7b76",
-    "packages.sha256": "56c12e088ad8217bc238411a8028b23a33ef704e8efccf35eee08346010f49e9",
-    "sources.sha256": "b133a37799e544ee7ad52a102c9f9be54c621efcbd9c340f1b6edb67f30ceb7f",
+    "packages.sha256": "e9306990d66e4278e70661e968898ce4bd311902156045aa9b81b06c6b24295e",
+    "sources.sha256": "1517fa812c5be9307bc0eb9603011f196f8c0ad16512b1512a1edfa7d921ad4a",
     "tools.sha256": "a11bc0870989619f49e9b7dc690a1e6ce527e0ceee85c89995129cbe9392b6a3"
   },
-  "review": "dfb41b9404f9f5f266f1d3d915dd8318f5436646cc38a36595ec2e56282cd5cc",
-  "run": 52708567484,
+  "review": "a0f9ffd84d7e4f8fdca482fb90d122be516c886185db6e4b9d34cdeb61dbf3c6",
+  "run": 52716866506,
   "schema": 1,
-  "tree": "e80f5506f0e48ea0539f9e5dc072f579625e93d9",
+  "tree": "522e4aa169c256b6459f63f328032684f59d1c83",
   "workflow": 457798242
 }

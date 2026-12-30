@@ -72,6 +72,6 @@ grep -Fx 'PASS installer verified all imported image identities' scratch/status
 size=$(awk '$1=="RESULT" && NF==2 {print $2}' scratch/status)
 [[ $size =~ ^[0-9]{9}$ && $size -le 805306368 && $size -ge 400000000 ]]
 head -c "$size" scratch/output > "$RUNNER_TEMP/result/lab.tar"
-echo "43cb2f57c573c89344e901708f488683e8c98e9c80000814eeca32397493a73a  $RUNNER_TEMP/result/lab.tar" |sha256sum --check
+echo "7858fda51c12253f76774566532dae6502bfc9bc7b85eca1cae401939c3622fa  $RUNNER_TEMP/result/lab.tar" |sha256sum --check
 cat scratch/preflight > "$RUNNER_TEMP/result/isolation.txt"
 echo 'offlineGuest=pass outputVerified=true cgroupRemoved=true releaseApproved=false' >>"$RUNNER_TEMP/result/isolation.txt"

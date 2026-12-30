@@ -4,8 +4,8 @@ set -euo pipefail
 umask 022
 [[ $RUNNER_ENVIRONMENT == github-hosted && $GITHUB_REPOSITORY_ID == 1383172221 ]]
 root=$(git rev-parse --show-toplevel)
-[[ $(git -C source rev-parse HEAD:portable) == 990291d2f6fdf8ec09e3f1b36380e77d70a3baa0 ]]
-[[ $(git -C source rev-parse HEAD:deploy/portable) == 57da8cd99bf9299f0711acc5a7aac15554d28874 ]]
+[[ $(git -C source rev-parse HEAD:portable) == cb5580f369317132f7cf2ad7f26b965a38f956f5 ]]
+[[ $(git -C source rev-parse HEAD:deploy/portable) == e42be8f3d7f59a376ecdc7a38f4db5fe88145ce2 ]]
 [[ -c /dev/kvm && $(df -Pk "$RUNNER_TEMP"|awk 'END{print $4}') -ge 15728640 ]]
 sudo apt-get update -qq
 sudo apt-get install -y --no-install-recommends genisoimage qemu-system-x86 qemu-utils seabios
@@ -36,9 +36,11 @@ docker run --rm --cpus=2 --memory=2g --pids-limit=128 -v "$work/data/packages:/o
     apt-get --download-only --no-install-recommends -y install \
       python3 ca-certificates python3-websockets asterisk asterisk-modules \
       docker.io docker-compose-v2 docker-buildx python3-pylibsrtp qrencode \
+      gcc libc6-dev uuid-dev \
       login=1:4.13+dfsg1-4ubuntu3.4 passwd=1:4.13+dfsg1-4ubuntu3.4
     cp /var/cache/apt/archives/*.deb /out/
     cd /out
+    apt-get download asterisk-dev
     rm -f -- liblua5.1-0_*.deb
 '
 docker save -o data/base.tar teleagent-input-base:1
@@ -51,7 +53,7 @@ find portable deploy -type f -print0 |LC_ALL=C sort -z |xargs -0 sha256sum > sou
 sha256sum install.sh guest.sh >>sources.sha256
 sha256sum sources.sha256
 sha256sum --check <<'PIN'
-56c12e088ad8217bc238411a8028b23a33ef704e8efccf35eee08346010f49e9  packages.sha256
-b133a37799e544ee7ad52a102c9f9be54c621efcbd9c340f1b6edb67f30ceb7f  sources.sha256
+e9306990d66e4278e70661e968898ce4bd311902156045aa9b81b06c6b24295e  packages.sha256
+1517fa812c5be9307bc0eb9603011f196f8c0ad16512b1512a1edfa7d921ad4a  sources.sha256
 PIN
 cp sources.sha256 "$RUNNER_TEMP/result/"

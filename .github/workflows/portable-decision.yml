@@ -37,11 +37,22 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 -I -B scripts/portable-decision.py prepare "$RUNNER_TEMP"
+      - name: Restore the last published Trivy database if available
+        if: github.event_name == 'workflow_dispatch'
+        id: database
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ${{ runner.temp }}/teleagent-vulndb/db/trivy.db
+            ${{ runner.temp }}/teleagent-vulndb/db/metadata.json
+          key: ta-db-v1-latest
+          restore-keys: ta-db-v1-
+          fail-on-cache-miss: false
       - name: Scan the selected images independently with the pinned scanner
         if: github.event_name == 'workflow_dispatch'
-        # Fetch the published database directly. Application CI also
-        # checks these images using the scanner's default mirror.
+        # Prefer the publisher. The scan verifies any restored snapshot before use.
         env:
+          TELEAGENT_DB_CACHE_KEY: ${{ steps.database.outputs.cache-matched-key }}
           TRIVY_DB_REPOSITORY: ghcr.io/aquasecurity/trivy-db:2
         run: |
           set -euo pipefail

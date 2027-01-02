@@ -1,31 +1,31 @@
 {
-  "application": "c94c85e83766aed3a3212d5d63848eb1278da75f",
+  "application": "3c2d7d6dbd4606e43177f9140245753351366d5c",
   "artifacts": {
     "isolated-a": {
-      "digest": "sha256:cc787bc25839ed73eaaa24edc54427638b84b328ec96741966dab04036b7aae3",
-      "id": 18243870777,
-      "size_in_bytes": 264036514
+      "digest": "sha256:2d63277b51bb8897155fa287142b52fd827575814645725cc9899712cd7e9f61",
+      "id": 18471275784,
+      "size_in_bytes": 264051395
     },
     "isolated-b": {
-      "digest": "sha256:5bbbc0657cfc5d8b0d01dfcd65f51b50b8d2fa9ebfe2eed9ed07ebbeca43887c",
-      "id": 18242333604,
-      "size_in_bytes": 264036514
+      "digest": "sha256:8c1fd6cf30f50567e41dc75a75000f02ef15d6fa9cf7d6098b87dbd8326e1bd2",
+      "id": 18470353459,
+      "size_in_bytes": 264051395
     },
     "unsigned-qualification": {
-      "digest": "sha256:62bdb62fe8ef5f4254012d761857e7c497ef526c10b66cf5fdaf54265c2e063c",
-      "id": 18243870808,
-      "size_in_bytes": 18910
+      "digest": "sha256:5e6d91cdf6b23315edd1abe5b03298970fbcfe98e46fc9b880210428e96ebe0b",
+      "id": 18471057272,
+      "size_in_bytes": 19304
     }
   },
-  "audit": "c23fcebbb5ad7efafbb75350af8634dafb1030bf39246b83e2d2da009fc727b7",
-  "authority": "ac6a19aa43b0c562381552e863b56d4e30ae514c",
+  "audit": "9a7f8a0b4d185077062c8caab2d50d1a3c2d396a929f881b2692021647fe7ad3",
+  "authority": "e39b62d7b71d83fab5fea35e0b04a968a75fde18",
   "base": "ubuntu:24.04@sha256:b70dd3c4c01054b2d52f59986b17a9b070612a0a8eee1bc8a8dde885bd120e18",
-  "build": "d0ef4e419a23c9a62d3bdcd7dd800b48c5671aa3",
+  "build": "2c4fbaa3382c51f487d7342e0e095d3833c1abdf",
   "candidate": {
-    "bytes": 558684160,
-    "candidate": "39c9194eb75dccc8619c4bd44c7231bd659141517b2a0aea569e31e6ef825c6b",
-    "files": 105,
-    "manifest": "476eb9d06c9f85fe9d51b4e0ada55f72168a7bab31629def5ad68f7b15bb5c5a",
+    "bytes": 558766080,
+    "candidate": "49ede0f3106fbd2a3a678da452e75025002abf006817223343e15c9110456528",
+    "files": 109,
+    "manifest": "b5a563f5ffe7cfd8740b79058793dc18ff25f3dbf29bc9c5de589e570c278bda",
     "releaseApproved": false
   },
   "indexes": [
@@ -33,11 +33,11 @@
     "623d2318f34b3ecd834145acd24095f00c1efec525bbf6bd8996863661062161  snapshot.ubuntu.com_ubuntu_20261217T100000Z_dists_noble-updates_InRelease",
     "c702a437e4788f2011077df1ce0da203b042958cdc467a19768602d873bfc3ec  snapshot.ubuntu.com_ubuntu_20261217T100000Z_dists_noble-security_InRelease"
   ],
-  "infra": "06cfe87aa83e401a7f1ade2e8d5dd9b18266ace3",
-  "infraFiles": "4a1db4152f5f53339cf8872aa15d16c20be994544bd35d1e83a9f8875ecaa145",
+  "infra": "6ca6ccc1e59ade896067082d554c561bf078b83b",
+  "infraFiles": "f39f5982f23dec69d748db8dc73da7de865eff1c8137780b70030f4958c3c755",
   "inventories": {
     "controller": {
-      "digest": "sha256:13566c1daf7ec20cd2542bd9065db6f15da12e61aee59b4a7665c4e6508d0462",
+      "digest": "sha256:88a8458cfa2ae80049c40eae1a4f75fdd53b759494fecf0aa87b318b2a9772a7",
       "inventory": "139c386a17adc5580670a1f3c3edd143f7708f41b820ac6319ddccf2ebc6975d",
       "packages": 106
     },
@@ -47,15 +47,15 @@
       "packages": 193
     },
     "voice": {
-      "digest": "sha256:f07a4b20ca1fb2111f0babc7e4591aee35ac330595fb52d7b1fc2fb625ca1a12",
+      "digest": "sha256:a561cacec4cb0856c454fc1c60e5963365aae9d9c3a2cd6101078de377c1775d",
       "inventory": "6c4ad208c22773d429629c0fe3cbf96d098a5e2514d07e9187e7f590658a0b06",
       "packages": 109
     }
   },
   "jobs": {
-    "build (a)": 163277238204,
-    "build (b)": 163277238716,
-    "compare": 163288746568
+    "build (a)": 165096229269,
+    "build (b)": 165096228924,
+    "compare": 165098382982
   },
   "origins": {
     "scanner": "binary and archive pinned by digest",
@@ -64,26 +64,30 @@
     "ubuntu-cloud-image": "digest pinned, no independent signature verification"
   },
   "policy": {
-    ".github/workflows/portable-qualification.yml": "f00c5a53ad6c7f802cf5960db4c44a83fd983796d7b129905bc54a6eabf005d2",
-    "POLICY.md": "df17c0b21a784b62694ed41992256f3f664902394d519a560cce554a7596b7ab",
-    "scripts/fixtures/portable-kubernetes.json": "026ac8c79abef4e50c4e2773b70a23fda458f7a033734457d07f977c3b9d2e65",
-    "scripts/portable-acquire.sh": "b0b81add13978498c3b40c77193d866fdf98b13b55ea0ec70f503eefbbce4014",
+    ".github/workflows/portable-database.yml": "3d57367a0bb6e2f2079ecd1062a01f621543309fbba7c4239c3accca3793136a",
+    ".github/workflows/portable-decision.yml": "52b4f7d265cd4ce18bea96723a9fea41b072b4cecc202128c97ef09d84fdbcd5",
+    ".github/workflows/portable-qualification.yml": "1bb17df4e1e4ef4dea703772dc89fad558e7f16ec54130f4e1dfe790962b1e2f",
+    "POLICY.md": "d74e59e75c13a72ff34cf414bb5dc94b757fcb05507f7470d18ad8e10865c140",
+    "scripts/fixtures/portable-kubernetes.json": "ba982e769c076060ba055ec5510d12204d85dbf289326b57447ead3d3d327d05",
+    "scripts/portable-acquire.sh": "45b05c2040908b621664743696381d2b525f4eb74136e864d87eb70477e04ca7",
     "scripts/portable-guest.sh": "2f110d5e108c546a17da492196853a3f0b52484776097c8dde4783369b5474da",
-    "scripts/portable-isolate.sh": "f6a7d64a148532f9dff27d9a05d411a02f5a0eb5a4ad03ee4ec7064bdba4e2c3",
+    "scripts/portable-isolate.sh": "47e6a6ceefef633b14e4548a8c9a633bc4133322b700dc262742380272c6b74d",
     "scripts/portable-package.py": "a65123cf53aea3bd576dd47ba3b9d0010d436800e91b95305620daa02c3d14f6",
-    "scripts/portable-review.py": "4a7fa3f724703df0d09db258fd76ba0d23f9f057f62b8307ec46509caa0a2d83"
+    "scripts/portable-review.py": "4a7fa3f724703df0d09db258fd76ba0d23f9f057f62b8307ec46509caa0a2d83",
+    "scripts/test_portable_decision.py": "8c22371f4d7a135d108f1913c79c663ef62384b686a91ddfa1aa09ac868f8ef1"
   },
   "receipts": {
-    "candidate-summary.json": "d6440518246cad4910a6bf676f5ddc57580894a8b59247c29308b8c4a325e797",
-    "candidate.json": "476eb9d06c9f85fe9d51b4e0ada55f72168a7bab31629def5ad68f7b15bb5c5a",
+    "candidate-summary.json": "0b43f98a30042e03c22b02ae1ee6a5ed45612e89eea5a28b8dd0d8c1a856b8f6",
+    "candidate.json": "b5a563f5ffe7cfd8740b79058793dc18ff25f3dbf29bc9c5de589e570c278bda",
     "isolation.txt": "45e9858e1ebad5a008f003f27cff92f4d37a7597d82bf31165b83585527b7b76",
     "packages.sha256": "e9306990d66e4278e70661e968898ce4bd311902156045aa9b81b06c6b24295e",
-    "sources.sha256": "4ba841247810502dfce1ded85f5554725468a329d27124de78ee7af20945ecfc",
+    "sources.sha256": "440a9f60af75e12a54efaf7b5fbeaadf53f7c8cb9c3da22521d306a9ae586ee3",
     "tools.sha256": "a11bc0870989619f49e9b7dc690a1e6ce527e0ceee85c89995129cbe9392b6a3"
   },
-  "review": "34934d3a2d08d88a7a4859e411bda20f5c782cc3f8b20dec236de99568253b47",
-  "run": 52753842207,
+  "review": "f6c14c33cc846832c5f1455057c96ed0cd81cc63c1a6cb2b99e75311900844cc",
+  "run": 53310462414,
+  "scan": "596408bb2402283b7c6e19541dc14bd0c7dc1a47cfb174d0dd9a067635e30a9c",
   "schema": 1,
-  "tree": "cb9fdbd753a8ae4c703601e641b2d9b43addfcfb",
+  "tree": "6263fb29c28a3049938f09894ced21127ba29900",
   "workflow": 457798242
 }

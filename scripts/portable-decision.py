@@ -19,7 +19,7 @@ AUTHORITY = 'javAlborz/teleagent-release-authority'
 APP = 'javAlborz/teleagent'
 WORKFLOW = '.github/workflows/portable-decision.yml'
 PREDICATE = 'https://github.com/' + AUTHORITY + '/attestations/portable-decision/v1'
-SELECTED = '01d5d5d5fbb8f15320fd95b216591d795bce547c9e55b641e70799f37cfd3819'
+SELECTED = 'bda2f73254f3b01c65650dfb2d8e1e5bec9109c4075aaf4943126876c40984f6'
 CHECK = runpy.run_path(str(ROOT/'scripts/portable-review.py'))
 require = CHECK['require']
 sha = CHECK['sha']
@@ -105,7 +105,7 @@ def github_checks(sel, check_merge):
         require(not item['expired'] and all(item[key]==v for key,v in chosen.items()),'stale or different artifact')
     if not check_merge:
         return None
-    pr = api(APP+'/pulls/161')
+    pr = api(APP+'/pulls/164')
     require(pr['merged'] is True and pr['head']['sha']==sel['application']
             and pr['head']['repo']['id']==pr['base']['repo']['id']==1205004484
             and pr['base']['ref']=='main' and api(target+pr['merge_commit_sha'])['tree']['sha']==sel['tree'],
@@ -134,6 +134,7 @@ def verify_tar(path, sel, pin, lab=None):
             require(doc['files'][item.name]==dict(bytes=item.size,mode=item.mode,
                     sha256=sha(tar.extractfile(item).read())), 'source bytes or mode differ')
         require(doc['files']['portable/audit-lab.sh']['sha256']==sel['audit'],'audit source drift')
+        require(doc['files']['portable/scan.py']['sha256']==sel['scan'],'scanner verifier drift')
         inner=tar.extractfile(members[-1])
         require(hashlib.file_digest(inner,'sha256').hexdigest()==pin['bundle'],'inner subject')
         inner.seek(0)
@@ -175,9 +176,10 @@ def fetch(folder, sel, pin, for_scan):
     verify_tar(first,sel,pin,folder/'lab.tar' if for_scan else None)
     if for_scan:
         with tarfile.open(first,'r:') as arch:
-            data=arch.extractfile('portable/audit-lab.sh').read()
-        require(sha(data)==sel['audit'],'scanner code')
-        (folder/'audit.sh').write_bytes(data)
+            for name, output, digest in [('audit-lab.sh','audit.sh',sel['audit']),('scan.py','scan.py',sel['scan'])]:
+                data=arch.extractfile('portable/'+name).read()
+                require(sha(data)==digest,'scanner code')
+                (folder/output).write_bytes(data)
     print('Verified both hosted jobs, identical archives, receipts, dependencies and the three OCI targets.')
 
 
@@ -187,23 +189,56 @@ def timepoint(value):
     return dt
 
 
-def freshness(metadata, now):
+def freshness(metadata, now, secondary=False):
+    """Trivy times stay original even in fallback. Reserve one hour at each check."""
     updated=timepoint(metadata['UpdatedAt'])
     expires=timepoint(metadata['NextUpdate'])
-    require(updated<=now and now-updated < timedelta(hours=24)
-            and expires>now+timedelta(hours=1), 'stale or future scan database')
+    require(updated<=now and updated<expires, 'invalid scan database time')
+    if not secondary:
+        require(now-updated < timedelta(hours=24) and expires>now+timedelta(hours=1),
+                'a fresh second scan is required')
+    else:
+        require(min(updated+timedelta(hours=72),expires+timedelta(hours=48))>now+timedelta(hours=1),
+                'Trivy grace period over')
+
+
+def verify_grype(report, image, now):
+    """Independently verify Grype in the evidence job, signer and every consumer."""
+    info=report['descriptor']
+    db=info['db']['status']
+    target=report['source']
+    require(info['name']=='grype' and info['version']=='0.124.0' and
+            target['type']=='image' and target['target']['imageID']==image and
+            report['distro']['name']=='ubuntu' and report['distro']['version']=='24.04',
+            'wrong secondary scanner or image')
+    created=timepoint(info['timestamp'])
+    built=timepoint(db['built'])
+    require(db['valid'] is True and not db.get('error') and db['schemaVersion'].startswith('v6.') and
+            built<=created<=now and now-built<timedelta(hours=23) and now-created<timedelta(hours=2),
+            'secondary database or report too old, invalid or from the future')
+    ubuntu=info['db']['providers']['ubuntu']
+    captured=timepoint(ubuntu['captured'])
+    require(captured<=built and now-captured<timedelta(hours=48) and ubuntu.get('input'), 'Ubuntu evidence')
+    for records in (report['matches'],report.get('ignoredMatches',[])):
+        require(type(records) is list,'secondary match data')
+        for record in records:
+            require(record['vulnerability']['severity'].lower() in ('negligible','low','medium','unknown'),
+                    'secondary scanner finding')
+    return db['built'],db['schemaVersion'],ubuntu['input']
 
 
 def verify_reports(folder,sel,pin,now):
     metadata=decode(read(folder/'metadata.json'))
-    freshness(metadata,now)
+    require(set(metadata)=={'Version','UpdatedAt','NextUpdate','DownloadedAt'} and metadata['Version']==2 and
+            timepoint(metadata['UpdatedAt'])<=timepoint(metadata['DownloadedAt'])<=now, 'database metadata')
+    secondary=set()
     summary=decode(read(folder/'summary.json'))
     require(summary['releaseApproved'] is False and summary['sha256']==pin['bundle']
             and summary['dbUpdated']==metadata['UpdatedAt'] and set(summary['images'])==ROLES,
             'scan scope')
     receipts={}
     for role in sorted(ROLES):
-        data=read(folder/(role+'.json'),32*1024**2)
+        data=read(folder/(role+'.json'),8*1024**2)
         report=decode(data)
         expected=sel['inventories'][role]
         require(summary['images'][role]==dict(expected,secrets=0,findings=[]),
@@ -212,6 +247,7 @@ def verify_reports(folder,sel,pin,now):
                 and report['Trivy']['Version']=='0.72.0' and
                 report['Metadata']['ImageID']==expected['digest']=='sha256:'+pin['images'][role]
                 and report['Metadata']['OS']['Family']=='ubuntu',role+' scanner identity')
+        secondary.add(verify_grype(report['Grype'],expected['digest'],now) if 'Grype' in report else None)
         created=timepoint(report['CreatedAt'])
         require(timepoint(metadata['UpdatedAt'])<=created<=now and now-created<timedelta(hours=2),
                 'scan too old or produced in future')
@@ -234,6 +270,8 @@ def verify_reports(folder,sel,pin,now):
                 {p for p in packages if p[0] in ('login','passwd')}==
                 {(name,'1:4.13+dfsg1-4ubuntu3.4') for name in ('login','passwd')}, 'package evidence')
         receipts[role]=sha(data)
+    require(len(secondary)==1,'incomplete secondary coverage or different databases')
+    freshness(metadata,now,None not in secondary)
     return dict(reports=receipts,databaseUpdated=metadata['UpdatedAt'],
                 databaseExpires=metadata['NextUpdate'],inventory=sel['inventories'])
 

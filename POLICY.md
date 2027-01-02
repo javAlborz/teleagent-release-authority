@@ -274,3 +274,33 @@ both 898,437,120-byte archives and their summaries.
 The [release record](releases/v91.json) binds those inputs. Protected
 signing and independent verification precede host admission. A release
 decision alone does not establish call quality on a handset.
+
+## Portable scanner availability
+
+The controller, voice and PBX images retain exact inventory and Trivy
+vulnerability and secret checks. Both the application and authority maintain
+a separate content-addressed cache of Trivy database snapshots from the
+official registry, refreshed on main every six hours. Restored data must
+match both digests. A newer download time cannot extend the database lifetime.
+The application evidence is informational. The authority runs both selected
+scanner files from the verified candidate in the unprivileged evidence job.
+
+Trivy alone requires a database less than 24 hours old with more than
+an hour left before its next update. For a short publication outage,
+the maximum age is 72 hours after publication and 48 hours after the
+published next update, whichever comes first. The verifier reserves at
+least an hour inside both limits. It accepts this extension only with a
+second independent scan of all three image IDs by Grype 0.124.0 using
+one validated v6 database from Anchore. The Linux AMD64 release archive
+is pinned by SHA-256 in the measured scan script. Grype checks database
+integrity on startup. Its database must have more than an hour left on
+a 24-hour lifetime. All reports must be less than two hours old.
+
+The original Trivy timestamps remain in the signed decision. Each raw
+role report also binds the Grype output when present, including its
+database version, timestamp, target, matches and ignored matches. The
+signer and consumers reject missing or mixed coverage, wrong image IDs,
+future or stale evidence, and high or critical findings from either
+scanner, even if ignored. After the grace period the release stays
+blocked until a current Trivy snapshot is available. Signing authority,
+independent qualification and host admission are unchanged.

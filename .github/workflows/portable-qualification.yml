@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           repository: javAlborz/teleagent
-          ref: 199d8126f1811a5cd5312f4c75881a9ad92a2fd7
+          ref: 3c2d7d6dbd4606e43177f9140245753351366d5c
           path: source
           persist-credentials: false
       - name: Acquire the pinned Ubuntu image, signed indexes and package data
